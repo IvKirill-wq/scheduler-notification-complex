@@ -1,0 +1,7 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#111111;">
+{{ range .Alerts.Firing }}<div style="margin:0 0 8px 0;">❌ Firing. {{ if .Labels.task }}Задача {{ .Labels.task }} завершилась с ошибкой: {{ if .Labels.text }}{{ .Labels.text }}{{ else }}текст ошибки недоступен{{ end }}{{ else }}{{ .Annotations.summary }}{{ end }}</div>
+{{ end }}{{ range .Alerts.Resolved }}<div style="margin:0 0 8px 0;">✅ Resolved. {{ if .Labels.task }}Задача {{ .Labels.task }} выполнилась после предыдущих ошибок.{{ else }}{{ .Annotations.summary }} — восстановлено.{{ end }}</div>
+{{ end }}</body>
+</html>
